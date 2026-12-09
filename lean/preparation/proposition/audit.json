@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length zero, Fin 0 has a unique word, and the prefix starting at zero witnesses that this empty word is a factor.",
+      "clause": "binary_word_and_factors",
+      "conclusion": "The same finite factor set supplies the complexity hypothesis and the exact-length maximum used in the conclusion.",
+      "definitions": "A factor has coordinates u(i+k) for k in Fin n. Filtering all finite functions by occurrence keeps each distinct block exactly once.",
+      "dependencies": "The frozen target implements wordFactor and wordFactorSet with the Bool instance and Mathlib finite functions and finite sets.",
+      "hypotheses": "The ambient domain is the full class of one-sided binary words. Exact Sturmian complexity and bounded type are imposed by later antecedents.",
+      "nonvacuity": "At every length the prefix starting at zero exists, so the finite language at that length always contains a factor.",
+      "quantifiers": "The target ranges over every function from natural indices to Bool, and at each natural length the starting index can be any natural number.",
+      "scope_and_credit": "Section 2 on printed page 3 of Ambrož and Pelantová specifies natural indexing and contiguous factors. Bool labels the letters zero and one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero there is one empty block and the required cardinality is one. At length one the cardinality forces both letters to occur.",
+      "clause": "sturmian_complexity",
+      "conclusion": "This antecedent limits the positive limsup claim to the Sturmian words within the binary ambient domain.",
+      "definitions": "The cardinality is taken over distinct occurring blocks of length exactly n. This is the factor complexity in Section 2.",
+      "dependencies": "The hypothesis uses the cardinality of the frozen wordFactorSet and the usual natural number arithmetic in Mathlib.",
+      "hypotheses": "The required complexity equals n plus one at each length. A bound on complexity alone would describe a different class of words.",
+      "nonvacuity": "The Fibonacci word from Conjecture 5 is a Sturmian word, providing an example with the required exact complexity.",
+      "quantifiers": "Every natural length is quantified under the complexity assumption for the same fixed word u.",
+      "scope_and_credit": "The exact n plus one criterion is stated in Section 2 on printed page 3 and is used here for Conjecture 6 by Ambrož and Pelantová.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prefix ratio of interest has positive length. Lean totalizes its length-zero value, which has no effect on convergence atTop.",
+      "clause": "slope_frequency",
+      "conclusion": "The conclusion applies the continued-fraction constraint to the actual slope of u, which is selected by the frequency premise.",
+      "definitions": "The count factorTrueCount u 0 n sums one for true at each index of the initial n letters. Real division by n gives the prefix frequency.",
+      "dependencies": "The Mathlib notions Tendsto, atTop and nhds express convergence in the real topology, using the locally defined factorTrueCount.",
+      "hypotheses": "The convergence premise is Eq. (1) for the given word. The cited Sturmian facts supply existence and irrationality, and uniqueness fixes alpha.",
+      "nonvacuity": "For a Sturmian word the existence of the frequency follows from the two Sturmian properties recalled immediately below Eq. (1).",
+      "quantifiers": "The real parameter alpha is universally bound with a premise fixing it to the limit of the prefix frequencies of the same u.",
+      "scope_and_credit": "The frequency is exactly the slope from Section 2, Eq. (1), on printed page 3. The use of the letter one follows the authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality at stream index zero forces B at least one. The requirement of a present pair at every index excludes terminated rational expansions.",
+      "clause": "bounded_positive_partial_quotients",
+      "conclusion": "The conditional target holds for every admissible bound B. Since the conclusion is independent of B, this is equivalent to asking it whenever some finite bound exists.",
+      "definitions": "GenContFract.of alpha stores the initial integer part separately. The stream records each positive-index partial quotient as the denominator of a pair with numerator one.",
+      "dependencies": "The definition uses the regular continued fraction from Mathlib and its stream accessor. The index shift follows from the separate integer part.",
+      "hypotheses": "The frequency lies between zero and one inclusive. Together with the infinite continued fraction or Sturmian irrationality this puts it in the open unit interval, so the integer part is zero.",
+      "nonvacuity": "The Fibonacci slope for the letter one is [0,2,1,1,...], so B equal to two is an instance of the boundedness premise.",
+      "quantifiers": "The natural bound B is fixed for the word and applies to every positive paper index. Lean stream index k corresponds to paper index k plus one.",
+      "scope_and_credit": "Conjecture 6 imposes bounded continued-fraction coefficients on the slope. Section 3, Lemma 9, supplies the paper convention for the expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word admits the empty list of pieces and has minimum zero. For any nonempty word, an empty list of pieces cannot concatenate to it.",
+      "clause": "palindromic_length",
+      "conclusion": "The quantity supplied to the maximum is the minimum feasible number of pieces for each factor, retaining the order of these two operations.",
+      "definitions": "PalFactors imposes exact concatenation, the stated count, and the palindrome property on each nonempty piece. PL takes the least admitted count via Nat.find.",
+      "dependencies": "The local definitions use List.flatten, List.Palindrome and Nat.find. The singleton construction in PL proves existence for all finite words.",
+      "hypotheses": "Every piece uses the same alphabet as the word. Removing empty pieces has no effect on the minimum from the paper for positive-length words.",
+      "nonvacuity": "Factoring an arbitrary finite word into its singleton letters gives a palindrome factorization and ensures the minimum exists.",
+      "quantifiers": "For each finite word, the count ranges over natural numbers and the witness ranges over finite lists of pieces in their concatenation order.",
+      "scope_and_credit": "Section 1 on printed page 1 defines the minimum and credits Frid, Puzynina and Zamboni for introducing it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is the unique factor at length zero and has cost zero. The asymptotic ratio only depends on the eventual values.",
+      "clause": "maximum_over_exact_length_factors",
+      "conclusion": "The numerator of the ratio is the greatest minimum palindromic factorization length among the length-n factors of u.",
+      "definitions": "List.ofFn reads the factor coordinates in order and converts the finite function to a word for PL. A natural-valued Finset.sup on this nonempty set is its maximum.",
+      "dependencies": "The calculation uses the local wordFactorSet and PL definitions together with List.ofFn and finite natural-valued supremum in Mathlib.",
+      "hypotheses": "The finiteness comes from the finite alphabet and the finite length. Membership still requires occurrence in u at a natural index.",
+      "nonvacuity": "Every length has a prefix in the factor set. This guarantees the maximum has a witness and is defined on every length.",
+      "quantifiers": "For each fixed word and length, the maximum ranges over all factors of that exact length as the starting position varies over the natural numbers.",
+      "scope_and_credit": "The display at the beginning of printed page 2 defines PL_u(n) for all factors. The conjecture concerns that definition on the given word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain n at least two is a tail of the natural indices. The totalized quotient at n equal to zero or one leaves the atTop limsup unchanged.",
+      "clause": "strictly_positive_logarithmic_limsup",
+      "conclusion": "Zero is strictly below the limsup. The statement asks for logarithmic lower growth along arbitrarily large lengths, without specifying a numerical constant.",
+      "definitions": "The numerator is the exact-length maximum, Real.log is the natural logarithm, and the real-valued quotient is embedded in EReal for the limsup.",
+      "dependencies": "The target uses Mathlib Real.log, EReal and Filter.limsup. Theorem 4 provides source context for real finiteness and is unnecessary for stating the order comparison.",
+      "hypotheses": "The hypotheses are exact Sturmian complexity, the defining prefix-frequency limit and a uniform finite bound on the positive-index partial quotients.",
+      "nonvacuity": "The ratio is well-defined on the tail. The Fibonacci word satisfies the antecedents, and Theorem 4 supplies eventual finite upper bounds for Sturmian words.",
+      "quantifiers": "The theorem is conditional for every word, slope and bound. The internal limsup is across all natural lengths tending to infinity for that one word.",
+      "scope_and_credit": "This is Conjecture 6 proposed by Petr Ambrož and Edita Pelantová on printed page 2. The later TrureTuring declaration is credited as the formal proof source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ac27a167f7aa9548a5c1d3215a0dfc609168c9a4bc82426748a3e3bbdc18c4d1",
+  "repository": "lean4human/L4H-20261209-180232-1C26-SturmianPalindromicLengthLimsup",
+  "reviewer_operation": "site-review-T4WQ3h8Bd_jZG92khQDbgnfTtg16qKmvDBC2wIPMSmI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the source word domain, contiguous factors and Sturmian complexity, the slope and bounded positive-index partial quotients, and the two palindromic length operations entering the strictly positive natural-logarithmic limsup. The frozen README excerpts and Target.lean fragments are literal substrings. The source definitions are in Sections 1 and 2 and Lemma 9 fixes the continued-fraction convention. The conditional quantifiers over slope and bound preserve the statement because the slope is unique and the conclusion does not depend on the chosen bound.",
+  "source_digest": "93d1277160065938ad13088418066b27a563fffa98d2f81c3503b9428edd64aa",
+  "target_id": "proposition"
+}

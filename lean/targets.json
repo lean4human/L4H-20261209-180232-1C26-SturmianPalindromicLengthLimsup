@@ -24,6 +24,30 @@
           "value": "结合定理 4 的统一对数上界，该猜想可以确定每个连分数系数有界的 Sturmian 词在一列趋于无穷的长度上，因子最大回文长度的增长量级。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty factor gives complexity one at length zero and has palindromic length zero. The frequency at zero and the logarithmic ratio at zero and one do not change the corresponding limits atTop.",
+        "correspondence": {
+          "conclusion": "The atTop limsup of the maximum factor palindromic length divided by the natural logarithm of the length is strictly positive.",
+          "correspondence": "Bool represents the two letters, the generalized continued-fraction stream indexes the regular partial quotients from zero, and the implication for every admissible B expresses the same bounded-type assumption because the conclusion is independent of B.",
+          "definitions": "Use distinct contiguous binary factors, their minimum palindrome counts, the maximum at each exact length, and the limiting frequency of one in prefixes.",
+          "hypotheses": "Every length has exactly n plus one distinct factors. The specified slope is the prefix-frequency limit and all positive-index partial quotients are bounded for that word.",
+          "reviewer": "site-review-T4WQ3h8Bd_jZG92khQDbgnfTtg16qKmvDBC2wIPMSmI",
+          "scope": "This registration covers the general positive limsup in Conjecture 6. Conjectures 1 and 5 and the Fibonacci questions in Remark 11 have their own source coordinates.",
+          "source_statement": "Conjecture 6 in arXiv:1808.08879v1, Section 1 on printed page 2, asks for a positive logarithmic limsup for any Sturmian word whose slope has bounded continued-fraction coefficients."
+        },
+        "dependencies": "The target file imports Mathlib and defines the factor language, prefix count, partial-quotient condition and palindromic lengths locally. The fixed TrureTuring theorem is a dependency of the proof candidate.",
+        "domains": "Words are functions from natural indices to Bool, their factors are finite words, alpha is real, and the bound and length are natural numbers. The ratio is real on the tail and its limsup is taken in EReal.",
+        "evidence": {
+          "audit_sha256": "9947b22f0af7d3113ac0c71a65bcb9cccb11e192fd77a9978f0bb79cac9badef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ac27a167f7aa9548a5c1d3215a0dfc609168c9a4bc82426748a3e3bbdc18c4d1"
+        },
+        "nonvacuity": "The Fibonacci word has Sturmian complexity and letter-one slope [0,2,1,1,...], with partial quotients bounded by two. Each exact length admits a prefix and singleton palindromes give a factorization of every finite word.",
+        "preparer": "site-publication-e74300b7368049137e78b86e7d05ad2559e73f9f",
+        "reviewer": "site-review-T4WQ3h8Bd_jZG92khQDbgnfTtg16qKmvDBC2wIPMSmI",
+        "source_sha256": "93d1277160065938ad13088418066b27a563fffa98d2f81c3503b9428edd64aa",
+        "target_digest": "712ebb6c9dbe2690f206e475e41e5925bbdfe25b14a22ac84587880608144952"
+      },
       "source": {
         "authors": [
           "Petr Ambrož",
@@ -35,7 +59,7 @@
         "revision": "e74300b7368049137e78b86e7d05ad2559e73f9f",
         "sha256": "93d1277160065938ad13088418066b27a563fffa98d2f81c3503b9428edd64aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "712ebb6c9dbe2690f206e475e41e5925bbdfe25b14a22ac84587880608144952"
     }
   }
