@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180232-1C26-SturmianPalindromicLengthLimsup",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $u=u_0u_1\\cdots$ be a one-sided infinite word over $\\{0,1\\}$. A factor of length $n$ is a contiguous block of $n$ letters starting at any position. The word $u$ is Sturmian if it has exactly $n+1$ distinct factors of length $n$ for every $n\\ge 0$. Its slope $\\alpha$ is the limiting proportion of $1$ in its prefixes.\n\nFor a finite word $v$, let $|v|_{\\mathrm{pal}}$ be the minimum number of nonempty palindromes whose concatenation is $v$. Write\n\n$$\n\\mathrm{PL}_u(n)=\\max\\bigl\\{|v|_{\\mathrm{pal}}:v\\text{ is a factor of }u\\text{ of length }n\\bigr\\}.\n$$\n\nProve or disprove the following conjecture. For every Sturmian word $u$ whose slope has bounded continued-fraction coefficients,\n\n$$\n\\limsup_{n\\to\\infty}\\frac{\\mathrm{PL}_u(n)}{\\ln n}>0.\n$$",
+          "title": "Ambrož–Pelantová Conjecture 6 on the palindromic length of Sturmian words",
+          "value": "Together with the universal logarithmic upper bound in Theorem 4, the conjecture identifies the logarithmic scale of the largest factor palindromic lengths along arbitrarily large lengths for each Sturmian word of bounded type."
+        },
+        "zh": {
+          "statement": "设 $u=u_0u_1\\cdots$ 是字母表 $\\{0,1\\}$ 上的单侧无限词。长度为 $n$ 的因子是从任意位置开始、由 $n$ 个连续字母组成的块。如果对每个 $n\\ge 0$，$u$ 恰有 $n+1$ 个不同的长度为 $n$ 的因子，则称 $u$ 为 Sturmian 词。其斜率 $\\alpha$ 是字母 $1$ 在前缀中所占比例的极限。\n\n对于有限词 $v$，记 $|v|_{\\mathrm{pal}}$ 为将 $v$ 写成非空回文的拼接所需的最少回文数。令\n\n$$\n\\mathrm{PL}_u(n)=\\max\\bigl\\{|v|_{\\mathrm{pal}}:v\\text{ 是 }u\\text{ 中长度为 }n\\text{ 的因子}\\bigr\\}.\n$$\n\n证明或否证下述猜想。对于每个斜率的连分数系数有界的 Sturmian 词 $u$，都有\n\n$$\n\\limsup_{n\\to\\infty}\\frac{\\mathrm{PL}_u(n)}{\\ln n}>0.\n$$",
+          "title": "Ambrož–Pelantová 关于 Sturmian 词回文长度的猜想 6",
+          "value": "结合定理 4 的统一对数上界，该猜想可以确定每个连分数系数有界的 Sturmian 词在一列趋于无穷的长度上，因子最大回文长度的增长量级。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Ambrož",
+          "Edita Pelantová"
+        ],
+        "locator": "arXiv:1808.08879v1, §1, Conjecture 6, printed p. 2.",
+        "path": "README.md",
+        "prior_credit": "Anna E. Frid proved that the maximum palindromic length over factors is unbounded for every Sturmian word, as reported in Theorem 2. Ambrož and Pelantová establish a uniform logarithmic upper bound in Theorem 4.",
+        "revision": "e74300b7368049137e78b86e7d05ad2559e73f9f",
+        "sha256": "93d1277160065938ad13088418066b27a563fffa98d2f81c3503b9428edd64aa"
+      },
+      "state": "preparing",
+      "target_digest": "712ebb6c9dbe2690f206e475e41e5925bbdfe25b14a22ac84587880608144952"
+    }
+  }
 }
